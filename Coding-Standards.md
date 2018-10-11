@@ -87,7 +87,7 @@ beginning of the function. Always include a comment explaining why you are
 deleting it. "Unused." is sufficient. For example:
 
 ```python {.good}
-def viking_cafe_order(spam, beans, eggs=None):
+def vikingCafeOrder(spam, beans, eggs=None):
     del beans, eggs  # Unused by vikings.
     return spam + spam + spam
 ```
@@ -408,14 +408,14 @@ Yes:
                   if y != z:
                       yield (x, y, z)
 
-  return ((x, complicated_transform(x))
-          for x in long_generator_function(parameter)
+  return ((x, complicatedTransform(x))
+          for x in longGeneratorFunction(parameter)
           if x is not None)
 
   squares = [x * x for x in range(10)]
 
-  eat(jelly_bean for jelly_bean in jelly_beans
-      if jelly_bean.color == 'black')
+  eat(jellyBean for jellyBean in jellyBeans
+      if jellyBean.color == 'black')
 ```
 
 ```python {.bad}
@@ -698,17 +698,17 @@ Yes: import math
          @property
          def area(self):
              """Gets or sets the area of the square."""
-             return self._get_area()
+             return self._getArea()
 
          @area.setter
          def area(self, area):
-             return self._set_area(area)
+             return self._setArea(area)
 
-         def _get_area(self):
+         def _getArea(self):
              """Indirect accessor to calculate the 'area' property."""
              return self.side ** 2
 
-         def _set_area(self, area):
+         def _setArea(self, area):
              """Indirect setter to set the 'area' property."""
              self.side = math.sqrt(area)
 
@@ -773,10 +773,10 @@ Use the "implicit" false if at all possible, e.g., `if foo:` rather than
              print('no users')
 
          if foo == 0:
-             self.handle_zero()
+             self.handleZero()
 
          if i % 10 == 0:
-             self.handle_multiple_of_ten()
+             self.handleMultipleOfTen()
 
          def f(x=None):
              if x is None:
@@ -788,10 +788,10 @@ Use the "implicit" false if at all possible, e.g., `if foo:` rather than
              print('no users')
 
          if foo is not None and not foo:
-             self.handle_zero()
+             self.handleZero()
 
          if not i % 10:
-             self.handle_multiple_of_ten()
+             self.handleMultipleOfTen()
 
          def f(x=None):
              x = x or []
@@ -804,9 +804,8 @@ Use the "implicit" false if at all possible, e.g., `if foo:` rather than
 ### 2.15 Deprecated Language Features
 
 Use string methods instead of the `string` module where possible. Use function
-call syntax instead of `apply`. Use list comprehensions and `for` loops instead
-of `filter` and `map` when the function argument would have been an inlined
-lambda anyway. Use `for` loops instead of `reduce`.
+call syntax instead of `apply`. 
+Use `for` loops instead of `reduce`.
 
 <a id="s2.15.1-definition"></a>
 #### 2.15.1 Definition
@@ -823,18 +822,15 @@ is no reason not to use the new styles.
 ```python {.good}
 Yes: words = foo.split(':')
 
-     [x[1] for x in my_list if x[2] == 5]
+     [x[1] for x in myList if x[2] == 5]
 
-     map(math.sqrt, data)    # Ok. No inlined lambda expression.
+     map(math.sqrt, data)    # Ok. 
 
      fn(*args, **kwargs)
 ```
 
 ```python {.bad}
 No:  words = string.split(foo, ':')
-
-     map(lambda x: x[1], filter(lambda x: x[2] == 5, my_list))
-
      apply(fn, args, kwargs)
 ```
 
@@ -857,7 +853,7 @@ occurs, the name is treated as a global variable.
 An example of the use of this feature is:
 
 ```python {.good}
-def get_adder(summand1):
+def getAdder(summand1):
     """Returns a function that adds numbers to a given number."""
     def adder(summand2):
         return summand1 + summand2
@@ -913,11 +909,11 @@ Methods](https://docs.python.org/2/whatsnew/2.4.html#pep-318-decorators-for-func
 (a.k.a "the `@` notation"). One common decorator is `@property`, used for
 converting ordinary methods into dynamically computed attributes. However, the
 decorator syntax allows for user-defined decorators as well. Specifically, for
-some function `my_decorator`, this:
+some function `myDecorator`, this:
 
 ```python {.good}
 class C(object):
-    @my_decorator
+    @myDecorator
     def method(self):
         # method body ...
 ```
@@ -928,7 +924,7 @@ is equivalent to:
 class C(object):
     def Methodmethod(self):
         # method body ...
-    Methodmethod = MyDecoratormy_decorator(Methodmethod)
+    Methodmethod = MyDecoratormyDecorator(Methodmethod)
 ```
 
 <a id="s2.17.2-pros"></a>
@@ -1021,66 +1017,6 @@ Avoid these features in your code.
 Standard library modules and classes that internally use these features are okay
 to use (for example, `abc.ABCMeta`, `collections.namedtuple`, and `enum`).
 
-<a id="s2.20-modern-python"></a>
-<a id="modern-python"></a>
-### 2.20 Modern Python: Python 3 and from \_\_future\_\_ imports {#modern-python}
-
-Python 3 is here. While not every project is ready to use it yet, all code should be written with an eye towards the future.
-
-<a id="s2.20.1-definition"></a>
-#### 2.20.1 Definition
-
-Python 3 is a significant change in the Python language. While existing code is
-often written with 2.7 in mind there are some simple things to do to make code
-more explicit about its intentions and thus better prepared for use under Python
-3 without modification.
-
-<a id="s2.20.2-pros"></a>
-#### 2.20.2 Pros
-
-Code written with Python 3 in mind is more explicit and easier to get running
-under Python 3 once all of the dependencies of your project are ready.
-
-<a id="s2.20.3-cons"></a>
-#### 2.20.3 Cons
-
-Some people find the additional boilerplate to be ugly. Others say "but I don't
-use that feature in this file" and want to clean-up. Please don't. It is better
-to always have the future imports in all files so that they are not forgotten
-during later edits when someone starts using such a feature.
-
-<a id="s2.20.4-decision"></a>
-#### 2.20.4 Decision
-
-##### from \_\_future\_\_ imports
-
-Use of `from __future__ import` statements is encouraged. All new code should
-contain the following and existing code should be updated to be compatible when
-possible:
-
-```python {.good}
-from __future__ import absolute_import
-from __future__ import division
-from __future__ import print_function
-```
-
-If you are not already familiar with those, read up on each here: [absolute
-imports](https://www.python.org/dev/peps/pep-0328/), [new `/` division
-behavior](https://www.python.org/dev/peps/pep-0238/), and [the print
-function](https://www.python.org/dev/peps/pep-3105/).
-
-There are other `from __future__` import statements. Use them as you see fit. We
-do not include `unicode_literals` in our recommendations as it is not a clear
-win due to implicit default codec conversion consequences it introduces in many
-places within Python 2.7. Most code is better off with explicit use of `b''` and
-`u''` bytes and unicode string literals as necessary.
-
-##### The six, future, or past libraries.
-
-When your project needs to actively support use under both Python 2 and 3, use
-of these libraries is encouraged as you see fit. They exist to make your code
-cleaner and life easier.
-
 <a name="s2.21-typed-code"></a>
 <a name="typed-code"></a>
 ### 2.21 Type Annotated Code
@@ -1165,7 +1101,7 @@ braces](http://docs.python.org/reference/lexical_analysis.html#implicit-line-joi
 If necessary, you can add an extra pair of parentheses around an expression.
 
 ```python {.good}
-Yes: foo_bar(self, width, height, color='black', design=None, x='foo',
+Yes: fooBar(self, width, height, color='black', design=None, x='foo',
              emphasis=None, highlight=0)
 
      if (width == 0 and height == 0 and
@@ -1198,22 +1134,16 @@ whose expressions span three or more lines. For two lines of expressions, use a
 nested `with` statement:
 
 ```python {.good}
-Yes:  with very_long_first_expression_function() as spam, \
-           very_long_second_expression_function() as beans, \
-           third_thing() as eggs:
-          place_order(eggs, beans, spam, beans)
-```
-
-```python {.bad}
-No:  with VeryLongFirstExpressionFunction() as spam, \
-          VeryLongSecondExpressionFunction() as beans:
-       PlaceOrder(eggs, beans, spam, beans)
+Yes:  with veryLongFirstExpressionFunction() as spam, \
+           veryLongSecondExpressionFunction() as beans, \
+           thirdThing() as eggs:
+          placeOrder(eggs, beans, spam, beans)
 ```
 
 ```python {.good}
-Yes:  with very_long_first_expression_function() as spam:
-          with very_long_second_expression_function() as beans:
-              place_order(beans, spam)
+Yes:  with veryLongFirstExpressionFunction() as spam:
+          with veryLongSecondExpressionFunction() as beans:
+              placeOrder(beans, spam)
 ```
 
 Make note of the indentation of the elements in the line continuation examples
@@ -1269,50 +1199,50 @@ the first line.
 
 ```python {.good}
 Yes:   # Aligned with opening delimiter
-       foo = long_function_name(var_one, var_two,
-                                var_three, var_four)
+       foo = longFunctionName(varOne, varTwo,
+                              varThree, varFour)
        meal = (spam,
                beans)
 
        # Aligned with opening delimiter in a dictionary
        foo = {
-           long_dictionary_key: value1 +
-                                value2,
+           longDictionaryKey: value1 +
+                              value2,
            ...
        }
 
        # 4-space hanging indent; nothing on first line
-       foo = long_function_name(
-           var_one, var_two, var_three,
-           var_four)
+       foo = longFunctionName(
+           varOne, varTwo, varThree,
+           varFour)
        meal = (
            spam,
            beans)
 
        # 4-space hanging indent in a dictionary
        foo = {
-           long_dictionary_key:
-               long_dictionary_value,
+           longDictionaryKey:
+               longDictionaryValue,
            ...
        }
 ```
 
 ```python {.bad}
 No:    # Stuff on first line forbidden
-       foo = long_function_name(var_one, var_two,
-           var_three, var_four)
+       foo = longFunctionName(varOne, varTwo,
+           varThree, varFour)
        meal = (spam,
            beans)
 
        # 2-space hanging indent forbidden
-       foo = long_function_name(
-         var_one, var_two, var_three,
-         var_four)
+       foo = longFunctionName(
+         varOne, varTwo, varThree,
+         varFour)
 
        # No hanging indent in a dictionary
        foo = {
-           long_dictionary_key:
-           long_dictionary_value,
+           longDictionaryKey:
+           longDictionaryValue,
            ...
        }
 ```
@@ -1535,18 +1465,18 @@ Sections should be indented two spaces, except for the heading.
 : List all exceptions that are relevant to the interface.
 
 ```python {.good}
-def fetch_bigtable_rows(big_table, keys, other_silly_variable=None):
+def fetchBigtableRows(bigTable, keys, otherVillyVariable=None):
     """Fetches rows from a Bigtable.
 
     Retrieves rows pertaining to the given keys from the Table instance
     represented by big_table.  Silly things may happen if
-    other_silly_variable is not None.
+    otherVillyVariable is not None.
 
     Args:
-        big_table: An open Bigtable Table instance.
+        bigTable: An open Bigtable Table instance.
         keys: A sequence of strings representing the key of each table row
             to fetch.
-        other_silly_variable: Another optional variable, that has a much
+        otherVillyVariable: Another optional variable, that has a much
             longer name than the other args, and which does nothing.
 
     Returns:
@@ -1586,13 +1516,18 @@ class SampleClass(object):
         eggs: An integer count of the eggs we have laid.
     """
 
-    def __init__(self, likes_spam=False):
+    def __init__(self, likesSpam=False):
         """Inits SampleClass with blah."""
-        self.likes_spam = likes_spam
+        self.likesSpam = likesSpam
         self.eggs = 0
 
-    def public_method(self):
+    def publicMethod(self):
         """Performs operation blah."""
+        return self._privateMethod(3)
+        
+    def _privateMethod(self, someFunc):
+         return self._someOtherPrivateMethod(someFunc)
+
 ```
 
 <a id="comments-in-block-and-inline"></a>
@@ -1655,12 +1590,6 @@ Yes: class SampleClass(object):
          pass
 
 
-     class OuterClass(object):
-
-         class InnerClass(object):
-             pass
-
-
      class ChildClass(ParentClass):
          """Explicitly inherits from another class already."""
 
@@ -1693,10 +1622,9 @@ and `%` (or `format`) though.
 
 ```python {.good}
 Yes: x = a + b
-     x = '%s, %s!' % (imperative, expletive)
      x = '{}, {}'.format(first, second)
-     x = 'name: %s; score: %d' % (name, n)
-     x = 'name: {}; score: {}'.format(name, n)
+     x = 'name: {0}; score: {1}'.format(name, n)
+     x = 'name: {name}; score: {score}'.format('mario', 10)
      x = f'name: {name}; score: {n}'  # Python 3.6+
 ```
 
@@ -1715,17 +1643,17 @@ each substring to a `io.BytesIO` buffer).
 
 ```python {.good}
 Yes: items = ['<table>']
-     for last_name, first_name in employee_list:
-         items.append('<tr><td>%s, %s</td></tr>' % (last_name, first_name))
+     for lastName, firstName in employeeList:
+         items.append('<tr><td>{0}, {1}</td></tr>'.format (lastName, firstName))
      items.append('</table>')
      employee_table = ''.join(items)
 ```
 
 ```python {.bad}
-No: employee_table = '<table>'
-    for last_name, first_name in employee_list:
-        employee_table += '<tr><td>%s, %s</td></tr>' % (last_name, first_name)
-    employee_table += '</table>'
+No: employeeTable = '<table>'
+    for lastName, firstName in employeeList:
+        employeeTable += '<tr><td>%s, %s</td></tr>' % (last_name, first_name)
+    employeeTable += '</table>'
 ```
 
 Be consistent with your choice of string quote character within a file. Pick `'`
@@ -1747,12 +1675,7 @@ No:
   Gollum("Always the great lint. Watching. Watching.")
 ```
 
-Prefer `"""` for multi-line strings rather than `'''`. Projects may choose to
-use `'''` for all non-docstring multi-line strings if and only if they also use
-`'` for regular strings. Docstrings must use `"""` regardless. Note that it is
-often cleaner to use implicit line joining since multi-line strings do not flow
-with the indentation of the rest of the program:
-
+Prefer `"""` for multi-line strings rather than `'''`.
 ```python {.good}
   Yes:
   print("This is much nicer.\n"
@@ -1800,8 +1723,8 @@ The preferred way to manage files is using the ["with"
 statement](http://docs.python.org/reference/compound_stmts.html#the-with-statement):
 
 ```python {.good}
-with open("hello.txt") as hello_file:
-    for line in hello_file:
+with open("hello.txt") as fp:
+    for line in fp:
         print(line)
 ```
 
@@ -1811,8 +1734,8 @@ For file-like objects that do not support the "with" statement, use
 ```python {.good}
 import contextlib
 
-with contextlib.closing(urllib.urlopen("http://www.python.org/")) as front_page:
-    for line in front_page:
+with contextlib.closing(urllib.urlopen("http://www.python.org/")) as frontPage:
+    for line in frontPage:
         print(line)
 ```
 
