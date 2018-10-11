@@ -16,6 +16,6 @@ Ultimately: _we write code_.
 There is plenty of things to do and we are willing on tackling new problems! 
 So if you have any ideas you can discuss it in the slack group ([link](https://join.slack.com/t/nlp-ita/shared_invite/enQtNDQ0OTkwNzA3OTg4LTBmNmYyYTk5NzMxYjJmN2E0YjlhNWYyZDk5ZWYxMTdkMmYwYjJiNTU4MmY5ZWM5NDJjMDZjMTQ2ZDMxYjhmZGQ)) or directly create pull requests in the repository.
 
-Please be sure to check our coding standards and development process before starting to push branches!
+Please be sure to check our [Coding Standards](https://github.com/nlp-italia/nlp-italia/wiki/Coding-Standards) and [Development Process](https://github.com/nlp-italia/nlp-italia/wiki/Development-Process) before starting to push branches!
 
 
